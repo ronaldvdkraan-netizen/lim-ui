@@ -1,0 +1,251 @@
+$gray: #3C525D !default;
+$primary: #FDD134 !default;
+$green: #0fa956 !default;
+$white: #FFFFFF !default;
+$border-radius: 3px !default;
+$control-border: #d5ded6 !default;
+$control-background: $white !default;
+$control-color: #27382f !default;
+$button-background: #285d4a !default;
+$button-color: $white !default;
+$button-hover: #1b4939 !default;
+
+.component-element {
+    min-width: 0;
+
+    > .label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='color']),
+    select, textarea {
+        max-width: 100%;
+        padding: 9px 10px;
+        border: 1px solid $control-border;
+        border-radius: $border-radius;
+        background: $control-background;
+        color: $control-color;
+        font: inherit;
+    }
+
+    textarea { display: block; width: 100%; resize: vertical; }
+    button {
+        border: 0;
+        border-radius: $border-radius;
+        padding: 10px 14px;
+        background: $button-background;
+        color: $button-color;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    button:hover { background: $button-hover; }
+}
+
+.type-checkbox > .label, .type-switch > .label, .type-classSwitch > .label {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 0 0 7px;
+}
+
+.radio-element-wrapper {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    margin-right: 12px;
+}
+
+.sortable > * {
+    cursor: grab;
+    touch-action: none;
+    &.sorting { cursor: grabbing; opacity: 0.6; }
+}
+.component-range-slider {
+
+    position: relative;
+    min-height: 26px;
+    height: 100%;
+
+    .range-slider-outer {
+        padding: 12px 12px 12px 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        width: 6.5rem;
+    }
+
+    .range-slider-bar {
+        background: $gray;
+        height: 2px;
+        border-radius: 2px;
+        overflow: visible;
+        position: relative;
+        width: 100%;
+    }
+
+    .range-slider-handle {
+        border-radius: 10px;
+        background: $primary;
+        cursor: pointer;
+        transform: translate(-50%, -50%);
+        height: 16px;
+        position: absolute;
+        width: 16px;
+    }
+
+    input {
+        text-align: center;
+    }
+
+}
+
+.file-drop {
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #999;
+    height: 100px;
+    max-height: 100%;
+    text-align: center;
+
+    &.drag-over {
+        background: rgba(0,0,0,0.1);
+    }
+    &.dropped {
+        border: 1px solid #000;
+    }
+    &.dropped i {
+        display: none;
+    }
+}
+.inline-drop .file-drop {
+    display: inline-flex;
+    vertical-align: top;
+
+    min-width: 150px;
+}
+
+.has-label .file-drop {
+    max-height: calc(100% - 1.5rem);
+}
+
+.type-switch {
+
+    $switch-width: 3rem;
+    $switch-height: 1.75rem;
+    $switch-padding: 0.2rem;
+    $switch-unchecked: $gray;
+    $switch-checked: $green;
+
+    .switch-element {
+        cursor: pointer;
+        display: inline-block;
+        overflow: hidden;
+        height: $switch-height;
+        width: $switch-width;
+        background: $switch-unchecked;
+        border-radius: $switch-height;
+        position: relative;
+        text-indent: $switch-width;
+        margin-right: #{$switch-padding * 2};
+        transition: background-color 100ms ease;
+        vertical-align: middle;
+    }
+    .switch-element.checked {
+        background: $switch-checked;
+    }
+
+    .switch-element::after {
+        background: $white;
+        border-radius: $switch-height;
+        content: '';
+        position: absolute;
+        height: #{$switch-height - $switch-padding * 2};
+        left: #{$switch-padding};
+        top: #{$switch-padding};
+        width: #{$switch-height - $switch-padding * 2};
+        transition: left 100ms ease;
+    }
+    .switch-element.checked::after {
+        left: #{$switch-width - $switch-height + $switch-padding};
+    }
+
+}
+.type-classSwitch {
+    .switch-element {
+        cursor: pointer;
+    }
+    .switch-element::after {
+        content: '';
+    }
+}
+
+.type-switch input, .type-classSwitch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+.type-switch:focus-within .switch-element, .type-classSwitch:focus-within .switch-element {
+    outline: 2px solid $gray;
+    outline-offset: 2px;
+}
+
+.type-iconsSelect {
+    .select-icons * {
+        border-radius: $border-radius;
+        display: inline-block;
+        padding: 5px;
+    }
+    .select-icons button {
+        background: transparent;
+        color: inherit;
+    }
+    .select-icons *::before {
+        margin: 0;
+    }
+    .select-icons button.selected {
+        background: #ddd;
+    }
+    select {
+        display: none;
+    }
+}
+
+.type-tabs {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 1.5rem;
+
+    button.tab-button {
+        background: transparent;
+        border-radius: 0;
+        border: none;
+        padding: .8rem;
+        margin: 0 1rem 0 0;
+
+        &.active, &:hover {
+            border-bottom: 3px solid $primary;
+        }
+    }
+
+    &.compact {
+        margin-bottom: 0.5rem;
+    }
+    &.compact button.tab-button {
+        padding: 0 0 .4rem 0;
+        margin: 0 0.8rem 0 0;
+    }
+    
+}
