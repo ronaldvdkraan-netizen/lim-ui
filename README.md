@@ -6,6 +6,8 @@ The toolkit has no runtime dependencies and uses native JavaScript modules.
 Built for my own projects and shared in case it's useful to others. It's an
 early release, so the API may change.
 
+[Try the demo](https://ronaldvdkraan-netizen.github.io/lim-ui/dist/demo.html)
+
 ## A Form In One Object
 
 This form updates a greeting as you type, manages preferences, and handles an
